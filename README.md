@@ -2,21 +2,37 @@
 
 Cross-platform async Python BLE library for **Scalextric ARC** (`ARC ONE`, `ARC AIR`, `ARC PRO`) powerbases, built on [`bleak`](https://github.com/hbldh/bleak) with full PEP 561 type annotations (`py.typed`).
 
-No UI or web server is included — this package is designed to be embedded into another application (such as a race manager).
-
 ---
 
 ## Installation & Integration
 
 Requires **Python 3.10+**.
 
-### As a dependency (recommended)
+### Install from GitHub (recommended)
+```bash
+# Latest from the develop branch
+pip install "git+https://github.com/hrabbit/scalextric-arcpro-api.git@develop"
+
+# Pinned to a specific release tag (e.g. v0.1.0)
+pip install "git+https://github.com/hrabbit/scalextric-arcpro-api.git@v0.1.0"
+```
+
+**In `requirements.txt`:**
+```text
+scalextric-arcpro-api @ git+https://github.com/hrabbit/scalextric-arcpro-api.git@develop
+```
+
+**In `pyproject.toml`:**
+```toml
+dependencies = [
+    "scalextric-arcpro-api @ git+https://github.com/hrabbit/scalextric-arcpro-api.git@develop",
+]
+```
+
+### Local / development install
 ```bash
 # Editable local install (changes take effect immediately)
 pip install -e /path/to/scalextric-arcpro-api
-
-# Standard local install
-pip install /path/to/scalextric-arcpro-api
 
 # With development tools (pytest, pytest-asyncio, pytest-cov, ruff)
 pip install -e "/path/to/scalextric-arcpro-api[dev]"
