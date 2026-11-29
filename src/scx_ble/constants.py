@@ -1,0 +1,87 @@
+"""GATT UUIDs and protocol constants for Scalextric ARC powerbases."""
+
+from __future__ import annotations
+
+from typing import Final
+
+# Device discovery
+SCALEXTRIC_ARC_DEVICE_NAME: Final[str] = "Scalextric ARC"
+SCALEXTRIC_ARC_SERVICE_UUID: Final[str] = "00003b08-0000-1000-8000-00805f9b34fb"
+
+# Standard / Device Information / DFU GATT characteristics
+MANUFACTURER_NAME_UUID: Final[str] = "00002a29-0000-1000-8000-00805f9b34fb"
+MODEL_NUMBER_UUID: Final[str] = "00002a24-0000-1000-8000-00805f9b34fb"
+HARDWARE_REVISION_UUID: Final[str] = "00002a27-0000-1000-8000-00805f9b34fb"
+FIRMWARE_REVISION_UUID: Final[str] = "00002a26-0000-1000-8000-00805f9b34fb"
+SOFTWARE_REVISION_UUID: Final[str] = "00002a28-0000-1000-8000-00805f9b34fb"
+DFU_CONTROL_POINT_UUID: Final[str] = "00001531-1212-efde-1523-785feabcd123"
+DFU_PACKET_UUID: Final[str] = "00001532-1212-efde-1523-785feabcd123"
+DFU_REVISION_UUID: Final[str] = "00001534-1212-efde-1523-785feabcd123"
+SERVICE_CHANGED_UUID: Final[str] = "00002a05-0000-1000-8000-00805f9b34fb"
+
+# Scalextric ARC protocol characteristics
+THROTTLE_UUID: Final[str] = "00003b09-0000-1000-8000-00805f9b34fb"
+COMMAND_UUID: Final[str] = "00003b0a-0000-1000-8000-00805f9b34fb"
+SLOT_UUID: Final[str] = "00003b0b-0000-1000-8000-00805f9b34fb"
+TRACK_UUID: Final[str] = "00003b0c-0000-1000-8000-00805f9b34fb"
+CAR_ID_UUID: Final[str] = "00003b0d-0000-1000-8000-00805f9b34fb"
+
+THROTTLE_PROFILE_1_UUID: Final[str] = "0000ff01-0000-1000-8000-00805f9b34fb"
+THROTTLE_PROFILE_2_UUID: Final[str] = "0000ff02-0000-1000-8000-00805f9b34fb"
+THROTTLE_PROFILE_3_UUID: Final[str] = "0000ff03-0000-1000-8000-00805f9b34fb"
+THROTTLE_PROFILE_4_UUID: Final[str] = "0000ff04-0000-1000-8000-00805f9b34fb"
+THROTTLE_PROFILE_5_UUID: Final[str] = "0000ff05-0000-1000-8000-00805f9b34fb"
+THROTTLE_PROFILE_6_UUID: Final[str] = "0000ff06-0000-1000-8000-00805f9b34fb"
+
+THROTTLE_PROFILE_UUIDS: Final[dict[int, str]] = {
+    1: THROTTLE_PROFILE_1_UUID,
+    2: THROTTLE_PROFILE_2_UUID,
+    3: THROTTLE_PROFILE_3_UUID,
+    4: THROTTLE_PROFILE_4_UUID,
+    5: THROTTLE_PROFILE_5_UUID,
+    6: THROTTLE_PROFILE_6_UUID,
+}
+
+CHARACTERISTIC_NAMES: Final[dict[str, str]] = {
+    MANUFACTURER_NAME_UUID: "Manufacturer name",
+    MODEL_NUMBER_UUID: "Model number",
+    HARDWARE_REVISION_UUID: "Hardware revision",
+    FIRMWARE_REVISION_UUID: "Firmware revision",
+    SOFTWARE_REVISION_UUID: "Software revision",
+    DFU_CONTROL_POINT_UUID: "DFU control point",
+    DFU_PACKET_UUID: "DFU packet",
+    DFU_REVISION_UUID: "DFU revision",
+    SERVICE_CHANGED_UUID: "Service changed",
+    CAR_ID_UUID: "Car ID",
+    COMMAND_UUID: "Command",
+    SLOT_UUID: "Slot",
+    THROTTLE_UUID: "Throttle",
+    THROTTLE_PROFILE_1_UUID: "Throttle profile 1",
+    THROTTLE_PROFILE_2_UUID: "Throttle profile 2",
+    THROTTLE_PROFILE_3_UUID: "Throttle profile 3",
+    THROTTLE_PROFILE_4_UUID: "Throttle profile 4",
+    THROTTLE_PROFILE_5_UUID: "Throttle profile 5",
+    THROTTLE_PROFILE_6_UUID: "Throttle profile 6",
+    TRACK_UUID: "Track",
+}
+
+# Protocol dimensions
+NUM_CARS: Final[int] = 6
+MIN_CAR_ID: Final[int] = 1
+MAX_CAR_ID: Final[int] = 6
+
+MAX_POWER_MULTIPLIER: Final[int] = 63  # 6-bit value (0..63)
+MAX_BYTE_VALUE: Final[int] = 255
+
+COMMAND_PACKET_LENGTH: Final[int] = 20
+SLOT_PACKET_LENGTH: Final[int] = 18
+THROTTLE_PACKET_LENGTH: Final[int] = 20
+TRACK_PACKET_LENGTH: Final[int] = 7
+CAR_ID_PACKET_LENGTH: Final[int] = 1
+
+THROTTLE_PROFILE_LENGTH: Final[int] = 64
+THROTTLE_PROFILE_CHUNK_SIZE: Final[int] = 16
+THROTTLE_PROFILE_PACKET_LENGTH: Final[int] = 20
+
+PRACTICE_SESSION_MAX_LATEST_LAPS: Final[int] = 5
+TIMESTAMP_TICKS_PER_SECOND: Final[float] = 100.0

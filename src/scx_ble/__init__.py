@@ -1,0 +1,153 @@
+"""scx_ble: Async Python BLE library for Scalextric ARC powerbases."""
+
+from __future__ import annotations
+
+from .client import ScalextricArcClient
+from .constants import (
+    CAR_ID_UUID,
+    CHARACTERISTIC_NAMES,
+    COMMAND_UUID,
+    DFU_CONTROL_POINT_UUID,
+    DFU_PACKET_UUID,
+    DFU_REVISION_UUID,
+    FIRMWARE_REVISION_UUID,
+    HARDWARE_REVISION_UUID,
+    MANUFACTURER_NAME_UUID,
+    MODEL_NUMBER_UUID,
+    NUM_CARS,
+    SCALEXTRIC_ARC_DEVICE_NAME,
+    SCALEXTRIC_ARC_SERVICE_UUID,
+    SERVICE_CHANGED_UUID,
+    SLOT_UUID,
+    SOFTWARE_REVISION_UUID,
+    THROTTLE_PROFILE_1_UUID,
+    THROTTLE_PROFILE_2_UUID,
+    THROTTLE_PROFILE_3_UUID,
+    THROTTLE_PROFILE_4_UUID,
+    THROTTLE_PROFILE_5_UUID,
+    THROTTLE_PROFILE_6_UUID,
+    THROTTLE_PROFILE_LENGTH,
+    THROTTLE_PROFILE_UUIDS,
+    THROTTLE_UUID,
+    TRACK_UUID,
+)
+from .events import (
+    EventCallback,
+    EventChannel,
+    EventDispatcher,
+    EventType,
+    ScalextricArcListener,
+    Unsubscribe,
+)
+from .exceptions import (
+    CharacteristicNotFoundError,
+    DeviceNotFoundError,
+    NotConnectedError,
+    ProtocolError,
+    ScxBleError,
+)
+from .models import (
+    CarCommand,
+    CarIdState,
+    CarThrottle,
+    CommandState,
+    CommandType,
+    ConnectionState,
+    ConnectionStateType,
+    DisconnectEvent,
+    GattCharacteristicInfo,
+    PracticeSessionCarState,
+    PracticeSessionLap,
+    SlotState,
+    ThrottleProfile,
+    ThrottleState,
+    TrackState,
+)
+from .practice import PracticeSessionTracker
+from .protocol import (
+    decode_car_id,
+    decode_command,
+    decode_slot_packet,
+    decode_throttle,
+    decode_track,
+    encode_car_id,
+    encode_command,
+    encode_throttle_profile,
+)
+from .state import SlotTracker, ThrottleTracker
+
+__all__ = [
+    # Client
+    "ScalextricArcClient",
+    # Events & Listeners
+    "EventCallback",
+    "EventChannel",
+    "EventDispatcher",
+    "EventType",
+    "ScalextricArcListener",
+    "Unsubscribe",
+    # Models & Enums
+    "CarCommand",
+    "CarIdState",
+    "CarThrottle",
+    "CommandState",
+    "CommandType",
+    "ConnectionState",
+    "ConnectionStateType",
+    "DisconnectEvent",
+    "GattCharacteristicInfo",
+    "PracticeSessionCarState",
+    "PracticeSessionLap",
+    "SlotState",
+    "ThrottleProfile",
+    "ThrottleState",
+    "TrackState",
+    # Trackers
+    "PracticeSessionTracker",
+    "SlotTracker",
+    "ThrottleTracker",
+    # Protocol codecs
+    "decode_car_id",
+    "decode_command",
+    "decode_slot_packet",
+    "decode_throttle",
+    "decode_track",
+    "encode_car_id",
+    "encode_command",
+    "encode_throttle_profile",
+    # Exceptions
+    "CharacteristicNotFoundError",
+    "DeviceNotFoundError",
+    "NotConnectedError",
+    "ProtocolError",
+    "ScxBleError",
+    # Constants
+    "CAR_ID_UUID",
+    "CHARACTERISTIC_NAMES",
+    "COMMAND_UUID",
+    "DFU_CONTROL_POINT_UUID",
+    "DFU_PACKET_UUID",
+    "DFU_REVISION_UUID",
+    "FIRMWARE_REVISION_UUID",
+    "HARDWARE_REVISION_UUID",
+    "MANUFACTURER_NAME_UUID",
+    "MODEL_NUMBER_UUID",
+    "NUM_CARS",
+    "SCALEXTRIC_ARC_DEVICE_NAME",
+    "SCALEXTRIC_ARC_SERVICE_UUID",
+    "SERVICE_CHANGED_UUID",
+    "SLOT_UUID",
+    "SOFTWARE_REVISION_UUID",
+    "THROTTLE_PROFILE_1_UUID",
+    "THROTTLE_PROFILE_2_UUID",
+    "THROTTLE_PROFILE_3_UUID",
+    "THROTTLE_PROFILE_4_UUID",
+    "THROTTLE_PROFILE_5_UUID",
+    "THROTTLE_PROFILE_6_UUID",
+    "THROTTLE_PROFILE_LENGTH",
+    "THROTTLE_PROFILE_UUIDS",
+    "THROTTLE_UUID",
+    "TRACK_UUID",
+]
+
+__version__ = "0.1.0"
