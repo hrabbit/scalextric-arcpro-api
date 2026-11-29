@@ -1,10 +1,10 @@
-"""Custom exceptions for the scx_ble library."""
+"""Custom exceptions for the scalextric_arcpro_api library."""
 
 from __future__ import annotations
 
 
 class ScxBleError(Exception):
-    """Base exception for all scx_ble errors."""
+    """Base exception for all scalextric_arcpro_api errors."""
 
 
 class DeviceNotFoundError(ScxBleError):

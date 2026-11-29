@@ -9,7 +9,7 @@ import logging
 
 from bleak.backends.device import BLEDevice
 
-from scx_ble import (
+from scalextric_arcpro_api import (
     FIRMWARE_REVISION_UUID,
     MANUFACTURER_NAME_UUID,
     MODEL_NUMBER_UUID,

@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "scx-ble"
+name = "scalextric-arcpro-api"
 version = "0.1.0"
 description = "Async Python BLE client library for Scalextric ARC (ONE, AIR, PRO) powerbases."
 readme = "README.md"
@@ -25,16 +25,16 @@ dev = [
 where = ["src"]
 
 [tool.setuptools.package-data]
-scx_ble = ["py.typed"]
+scalextric_arcpro_api = ["py.typed"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
-addopts = "--cov=scx_ble --cov-report=term-missing"
+addopts = "--cov=scalextric_arcpro_api --cov-report=term-missing"
 
 [tool.coverage.run]
-source = ["scx_ble"]
+source = ["scalextric_arcpro_api"]
 branch = true
 
 [tool.coverage.report]

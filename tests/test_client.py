@@ -12,7 +12,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from bleak.backends.device import BLEDevice
 
-from scx_ble import (
+from scalextric_arcpro_api import (
     CAR_ID_UUID,
     COMMAND_UUID,
     MANUFACTURER_NAME_UUID,
@@ -44,7 +44,7 @@ from scx_ble import (
     TrackState,
     encode_command,
 )
-from scx_ble.exceptions import CharacteristicNotFoundError
+from scalextric_arcpro_api.exceptions import CharacteristicNotFoundError
 
 
 @dataclass
@@ -193,7 +193,10 @@ class TestDiscovery:
             d_other.address: (d_other, FakeAdvertisementData(service_uuids=["00001800-0000"])),
         }
 
-        with patch("scx_ble.client.BleakScanner.discover", new=AsyncMock(return_value=mock_result)):
+        with patch(
+            "scalextric_arcpro_api.client.BleakScanner.discover",
+            new=AsyncMock(return_value=mock_result),
+        ):
             found = await ScalextricArcClient.discover(timeout=2.0)
 
         assert [d.address for d in found] == [d_by_uuid.address, d_by_name.address]

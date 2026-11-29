@@ -4,7 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from scx_ble import PracticeSessionTracker, SlotTracker, ThrottleTracker, decode_throttle
+from scalextric_arcpro_api import (
+    PracticeSessionTracker,
+    SlotTracker,
+    ThrottleTracker,
+    decode_throttle,
+)
 
 
 class FakeClock:

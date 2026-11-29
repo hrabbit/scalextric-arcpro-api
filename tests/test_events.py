@@ -6,7 +6,7 @@ import logging
 
 import pytest
 
-from scx_ble import (
+from scalextric_arcpro_api import (
     CarIdState,
     EventChannel,
     EventDispatcher,

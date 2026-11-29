@@ -6,7 +6,7 @@ import struct
 
 import pytest
 
-from scx_ble import (
+from scalextric_arcpro_api import (
     CarCommand,
     CommandState,
     CommandType,

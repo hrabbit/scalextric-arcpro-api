@@ -1,10 +1,10 @@
-"""Pytest unit tests for scx_ble data models and validation."""
+"""Pytest unit tests for scalextric_arcpro_api data models and validation."""
 
 from __future__ import annotations
 
 import pytest
 
-from scx_ble import (
+from scalextric_arcpro_api import (
     CarCommand,
     CommandState,
     CommandType,

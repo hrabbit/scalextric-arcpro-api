@@ -1,4 +1,4 @@
-# scx-ble
+# scalextric-arcpro-api
 
 Cross-platform async Python BLE library for **Scalextric ARC** (`ARC ONE`, `ARC AIR`, `ARC PRO`) powerbases, built on [`bleak`](https://github.com/hbldh/bleak) with full PEP 561 type annotations (`py.typed`).
 
@@ -13,17 +13,17 @@ Requires **Python 3.10+**.
 ### As a dependency (recommended)
 ```bash
 # Editable local install (changes take effect immediately)
-pip install -e /path/to/scx_ble
+pip install -e /path/to/scalextric-arcpro-api
 
 # Standard local install
-pip install /path/to/scx_ble
+pip install /path/to/scalextric-arcpro-api
 
 # With development tools (pytest, pytest-asyncio, pytest-cov, ruff)
-pip install -e "/path/to/scx_ble[dev]"
+pip install -e "/path/to/scalextric-arcpro-api[dev]"
 ```
 
 ### Vendoring directly into an existing project
-Copy `src/scx_ble/` into your project and add `bleak>=0.22.0` to your dependencies. All internal imports are relative, so it works from any package path.
+Copy `src/scalextric_arcpro_api/` into your project and add `bleak>=0.22.0` to your dependencies. All internal imports are relative, so it works from any package path.
 
 ---
 
@@ -31,7 +31,7 @@ Copy `src/scx_ble/` into your project and add `bleak>=0.22.0` to your dependenci
 
 ```python
 import asyncio
-from scx_ble import (
+from scalextric_arcpro_api import (
     CarCommand,
     CommandState,
     CommandType,
@@ -85,7 +85,7 @@ asyncio.run(main())
 
 ## Public API Reference
 
-All public symbols are exported from the top-level `scx_ble` package.
+All public symbols are exported from the top-level `scalextric_arcpro_api` package.
 
 ### `ScalextricArcClient`
 
@@ -160,7 +160,7 @@ Subclass `ScalextricArcListener` and override only the hooks you need, then regi
 Every `client.on_*` and `client.subscribe(EventType, cb)` call returns an `Unsubscribe` callable (`() -> None`).
 
 ### Handling Disconnects (Client-Driven Reconnection)
-`scx_ble` does **not** run a hidden auto-reconnect loop; reconnection policy is owned by the host application via `on_disconnected`:
+`scalextric_arcpro_api` does **not** run a hidden auto-reconnect loop; reconnection policy is owned by the host application via `on_disconnected`:
 
 ```python
 async def handle_disconnect(event: DisconnectEvent) -> None:
@@ -217,12 +217,12 @@ All library exceptions inherit from `ScxBleError`:
 
 ## Integrating with a Synchronous Host App
 
-If your host application is synchronous (e.g., Tkinter, PyQt, Flask, or a standard script), run `scx_ble` on a dedicated `asyncio` event loop in a background thread:
+If your host application is synchronous (e.g., Tkinter, PyQt, Flask, or a standard script), run `scalextric_arcpro_api` on a dedicated `asyncio` event loop in a background thread:
 
 ```python
 import asyncio
 import threading
-from scx_ble import CommandState, CommandType, ScalextricArcClient
+from scalextric_arcpro_api import CommandState, CommandType, ScalextricArcClient
 
 loop = asyncio.new_event_loop()
 threading.Thread(target=loop.run_forever, daemon=True).start()

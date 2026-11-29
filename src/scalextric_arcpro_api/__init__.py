@@ -1,4 +1,4 @@
-"""scx_ble: Async Python BLE library for Scalextric ARC powerbases."""
+"""scalextric_arcpro_api: Async Python BLE library for Scalextric ARC powerbases."""
 
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Interactive sample client for testing scx_ble against a Scalextric ARC powerbase."""
+"""Interactive sample client for scalextric_arcpro_api against a Scalextric ARC powerbase."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import logging
 import sys
 from dataclasses import replace
 
-from scx_ble import (
+from scalextric_arcpro_api import (
     CarIdState,
     CommandState,
     CommandType,
@@ -277,7 +277,7 @@ async def run(args: argparse.Namespace) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Interactive sample client for scx_ble (Scalextric ARC BLE)."
+        description="Interactive sample client for scalextric_arcpro_api (Scalextric ARC BLE)."
     )
     parser.add_argument(
         "--address",
