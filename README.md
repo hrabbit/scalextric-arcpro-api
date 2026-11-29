@@ -266,3 +266,9 @@ pytest
 - **Linux**: Requires BlueZ (5.55+) and D-Bus/Bluetooth permissions.
 - **macOS**: Requires Bluetooth permission for the terminal/host app; `device.address` is a CoreBluetooth UUID rather than a MAC address (prefer `discover()` over hardcoding MACs).
 - **Windows**: Uses `bleak`'s built-in WinRT backend on Windows 10/11.
+
+---
+
+## Acknowledgements & References
+
+This library is heavily based on the protocol mapping, state tracking, and GATT characteristic implementations in the [ScalextricArcBleProtocolExplorer](https://github.com/RazManager/ScalextricArcBleProtocolExplorer) project by **RazManager**. Huge thanks to the authors and contributors of that repository for their thorough work documenting and exploring the Scalextric ARC BLE protocol and making it accessible to the community.
